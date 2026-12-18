@@ -77,12 +77,8 @@ export function getAgentSkillPath(
  * Check if a path is a symlink
  */
 export async function isSymlink(path: string): Promise<boolean> {
-    try {
-        const stats = await lstat(path);
-        return stats.isSymbolicLink();
-    } catch {
-        return false;
-    }
+    const stats = await lstat(path);
+    return stats.isSymbolicLink();
 }
 
 /**
