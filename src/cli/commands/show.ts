@@ -71,11 +71,9 @@ export function registerShowCommand(program: Command) {
                 }
 
                 // Quality score badge
-                try {
-                    const quality = await assessQuality(skill.path);
-                    const qColor = getScoreColor(quality.overall);
-                    console.log(chalk.cyan('\nQuality:'), chalk[qColor](`${quality.grade} (${quality.overall}/100)  ${formatScoreBar(quality.overall, 12)}`));
-                } catch { /* skip if scoring fails */ }
+                const quality = await assessQuality(skill.path);
+                const qColor = getScoreColor(quality.overall);
+                console.log(chalk.cyan('\nQuality:'), chalk[qColor](`${quality.grade} (${quality.overall}/100)  ${formatScoreBar(quality.overall, 12)}`));
 
                 console.log('');
             } catch (error) {
